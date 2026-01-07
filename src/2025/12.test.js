@@ -34,5 +34,5 @@ const primer = `0:
 12x5: 1 0 1 0 3 2`
 
 test('Day 12', () => {
-    expect(solution(primer)).toEqual({ part1: 0, part2: 0 })
+    expect(solution(primer)).toEqual({ part1: 2, part2: 0 })
 })

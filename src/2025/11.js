@@ -12,14 +12,22 @@ const parseToGraph = (input) => {
   return graph
 }
 
-const findPaths = (graph, start, end) => {
-  const paths = []
+const findPaths = (graph, start, end, part = 1) => {
+  let pathCount = 0
   let stack = [{ vertex: start, path: new Set() }] // stack
   while(stack.length) {
     const { vertex: currentVertex, path } = stack.pop()
     const currentPath = new Set([...path, currentVertex])
     if(currentVertex === end) {
-      paths.push(currentPath)
+      console.log(`Completed path: ${[...currentPath].join(' -> ')}`)
+      if( part === 2 ) {
+        if(currentPath.has('dac') && currentPath.has('fft')) {
+          console.log(`\t\t **** Includes dac and fft ****`)
+          pathCount++
+        }
+      } else {
+        pathCount++
+      }
     }
     const edges = graph.adjacencyList.get(currentVertex) || [];
     edges.forEach(edge => {
@@ -29,12 +37,12 @@ const findPaths = (graph, start, end) => {
     });
   }
 
-  return paths
+  return pathCount
 }
 
 module.exports = (input) => {
   const g = parseToGraph(input)
-  const part1 = findPaths(g, 'you', 'out').length
-  const part2 = findPaths(g, 'svr', 'out').filter(p => p.has('dac') && p.has('fft')).length
+  const part1 = findPaths(g, 'you', 'out')
+  const part2 = findPaths(g, 'svr', 'out', 2)
   return { part1, part2 }
 }

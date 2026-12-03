@@ -43,6 +43,18 @@ const Helpers = {
     const fnResult = fn(...fnArgs)
     const fnMs = (performance.now() - start).toFixed(3)
     return { fnResult, fnMs }
+  },
+  itemFrequencies: (arr, sortDirection = "desc") => {
+    return new Map(Object.entries(arr.reduce((acc, curr) => {
+      acc[curr] = (acc[curr] || 0) + 1;
+      return acc;
+    }, {})).sort(([, a], [, b]) => {
+      if(sortDirection === "desc") {
+        return b - a
+      } else {
+        return a - b
+      }
+    }))
   }
 }
 

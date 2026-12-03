@@ -42,6 +42,7 @@ const findPaths = (graph, start, end, part = 1) => {
 
 module.exports = (input) => {
   const g = parseToGraph(input)
+  console.log(g.dfs('you')) // just to build out the visited map
   const part1 = findPaths(g, 'you', 'out')
   const part2 = findPaths(g, 'svr', 'out', 2)
   return { part1, part2 }

@@ -10,7 +10,12 @@ class UndirectedGraph {
     }
   }
 
-  dfs(vertex, visited = new Set()) {
+  dfs(startVertex, endVertex) {
+    const visited = new Set();
+    return this._dfsRecurse(startVertex, endVertex, visited);
+  }
+
+  _dfsRecurse(startVertex, endVertex, visited) {
     visited.add(vertex);
     const edges = this.adjacencyList.get(vertex) || [];
     edges.forEach(edge => {

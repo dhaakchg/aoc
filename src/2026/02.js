@@ -1,5 +1,4 @@
 const { splitClean } = require('../util/inputUtils')
-const { itemFrequencies } = require('../util/helpers')
 const waypointPattern = ['r', 'o', 'y', 'g', 'b', 'v']
 
 const getDistanceBetweenWaypoints = (currentWaypoint, nextWaypoint) => {

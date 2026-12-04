@@ -6,9 +6,9 @@ const primer1 = [
   { program: 'vvvvvv', part1: 35 }
 ]
 
-// test.each(primer1)('Day 02 p1', ({ program, part1 }) => {
-//     expect(solution(program).part1).toEqual(part1)
-// })
+test.each(primer1)('Day 02 p1', ({ program, part1 }) => {
+    expect(solution(program).part1).toEqual(part1)
+})
 
 const primer2 = [
   { program: 'rybryb', part2: 32 },

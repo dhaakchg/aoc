@@ -51,7 +51,6 @@ const checkPattern = (barcode, candidatePattern) => {
   return candidateValid
 }
 
-
 const buildPattern = (barcode) => {
   const barcodeSet = barcodeToSet(barcode)
   // The bare minimum would be the set of existing colors repeating in some permutation
@@ -64,10 +63,13 @@ const buildPattern = (barcode) => {
 }
 
 module.exports = (input) => {
-    const barcodes = splitClean(input).map(b => b.split(''))
-    const part1 = barcodes.map(barcode => reduceBarcode(barcode)).reduce((acc, b) => {
-      acc += b.count
-      return acc
-    }, 0)
-    return { part1, part2: 0 }
+  const barcodes = splitClean(input)
+  const part1 = barcodes.map(barcode => reduceBarcode(barcode.split(''))).reduce((acc, b) => {
+    acc += b.count
+    return acc
+  }, 0)
+
+  const part2 = reduceBarcode(barcodes.join('').split('')).count
+
+  return { part1, part2 }
 }

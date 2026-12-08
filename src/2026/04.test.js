@@ -7,5 +7,5 @@ o??v???y
 ???`
 
 test('Day 04', () => {
-    expect(solution(primer)).toEqual({ part1: 16, part2: 0 })
+    expect(solution(primer)).toEqual({ part1: 16, part2: 16 })
 })

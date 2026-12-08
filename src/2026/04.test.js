@@ -1,0 +1,11 @@
+const solution = require('./04')
+const primer = `rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???`
+
+test('Day 04', () => {
+    expect(solution(primer)).toEqual({ part1: 16, part2: 0 })
+})

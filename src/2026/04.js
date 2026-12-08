@@ -1,7 +1,7 @@
 const { splitClean } = require('../util/inputUtils')
 const validColors = ['r', 'o', 'y', 'g', 'b', 'v']
 const MISSING_COLOR_CHAR = '?'
-const DEBUG = false
+const DEBUG = true
 
 const barcodeToSet = barcode => new Set(barcode.filter(c => c !== MISSING_COLOR_CHAR))
 
@@ -56,10 +56,9 @@ const buildPattern = (barcode) => {
   const barcodeSet = barcodeToSet(barcode)
   // The bare minimum would be the set of existing colors repeating in some permutation
   let candidatePattern = MISSING_COLOR_CHAR.repeat(barcodeSet.size).split('')
-  // let candidatePattern = [MISSING_COLOR_CHAR]
   while(!checkPattern(barcode, candidatePattern)) {
     // If the candidate pattern is invalid, we need to add a wildcard to the end of the candidate pattern and try again
-    candidatePattern.push(MISSING_COLOR_CHAR)
+    candidatePattern = MISSING_COLOR_CHAR.repeat(candidatePattern.length + 1).split('')
   }
   return candidatePattern
 }

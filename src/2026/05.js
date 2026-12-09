@@ -1,5 +1,5 @@
 const {splitClean} = require('../util/inputUtils')
-const { permutate, combinationN } = require('../util/helpers')
+const { permutate } = require('../util/helpers')
 const logger = require('../util/logger')
 
 class Button {
@@ -32,6 +32,7 @@ class FancyMicrowave {
   constructor (config) {
     this.buttons = this.parseButtons(config)
     this.screen = 0
+    this.screenLimit = 9999
   }
 
   // [9] [*9] [/2] [1->9] [oct] [bksp]
@@ -59,28 +60,36 @@ class FancyMicrowave {
     this.screen = 0
   }
 
+  updateScreen(value) {
+    if (value <= this.screenLimit) {
+      this.screen = value
+    } else {
+      logger.warn(`Screen value ${value} exceeds limit of ${this.screenLimit}. Ignoring.`)
+    }
+  }
+
   pushAppend(value) {
-    this.screen = this.screen === 0 ? value : Number.parseInt(`${this.screen}${value}`)
+    this.updateScreen(this.screen === 0 ? value : Number.parseInt(`${this.screen}${value}`))
   }
 
   pushMultiply(value) {
-    this.screen = this.screen * value
+    this.updateScreen(this.screen * value)
   }
 
   pushDivide(value) {
-    this.screen = Math.floor(this.screen / value)
+    this.updateScreen(Math.floor(this.screen / value))
   }
 
   pushReplace(value) {
-    this.screen = Number.parseInt(`${this.screen}`.replaceAll(`${value[0]}`, `${value[1]}`))
+    this.updateScreen(Number.parseInt(`${this.screen}`.replaceAll(`${value[0]}`, `${value[1]}`)))
   }
 
   pushBackspace() {
-    this.screen = this.screen < 10 ? 0 : Number.parseInt(`${this.screen}`.slice(0, -1))
+    this.updateScreen(this.screen < 10 ? 0 : Number.parseInt(`${this.screen}`.slice(0, -1)))
   }
 
   pushOctal() {
-    this.screen = Number.parseInt(this.screen.toString(8))
+    this.updateScreen(Number.parseInt(this.screen.toString(8)))
   }
 
   permuteButtons(count) {
@@ -114,23 +123,16 @@ class FancyMicrowave {
           throw new Error(`Unknown button type: ${button.type}`)
       }
     })
-    if(this.screen === 91) {
-      logger(`Pushed sequence: ${buttons}: Screen was: ${this.screen}`)
-    }
+    logger.debug(`Pushed sequence: ${buttons}: Screen was: ${this.screen}`)
     return this.screen
   }
 }
 
 module.exports = (input) => {
   const mwave = new FancyMicrowave(splitClean(input)[0])
-  const results = new Set()
-  if (mwave.buttons.raw.length <= 3) {
-    results.add(mwave.pushButtonSequence(mwave.buttons.raw))
-  } else {
-    for(let perm of mwave.permuteButtons(3)) {
-      results.add(mwave.pushButtonSequence(perm))
-    }
-  }
-  const part1 = [...results].reduce((acc, cur) => acc + cur, 0)
-  return { part1, part2: 0 }
+  const p1set = new Set(mwave.permuteButtons(3).map(perm => mwave.pushButtonSequence(perm)))
+  const p2set = new Set(mwave.permuteButtons(mwave.buttons.raw.length).map(perm => mwave.pushButtonSequence(perm)))
+  const part1 = [...p1set].reduce((acc, cur) => acc + cur, 0)
+  const part2 = [...p2set].reduce((acc, cur) => acc + cur, 0)
+  return { part1, part2 }
 }
